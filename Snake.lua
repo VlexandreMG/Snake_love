@@ -17,6 +17,19 @@ function Snake.new(x,y,size,length,alive)
     return self 
 end
 
+-- Fonction pour choisir la direction via dx et dy 
+function Snake:setDirection(dx,dy)
+    
+    -- Condition pour que le serpent ne fasse pas demi_tour 
+    if dx == -self.dx and dy == -self.dy then 
+        return 
+    end
+
+    self.dx = dx
+    self.dy = dy
+end
+
+-- Fonction qui dessine le serpent 
 function Snake:draw()
     love.graphics.setColor(0, 1, 0)   -- vert (r, g, b entre 0 et 1)
     love.graphics.rectangle("fill", self.x, self.y, self.size, self.size)
