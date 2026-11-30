@@ -10,6 +10,10 @@ function Snake.new(x,y,size,length,alive)
     self.length = length or 2
     self.alive = alive ~= false
 
+    -- Directions 
+    self.dx = 1
+    self.dy = 0
+
     return self 
 end
 
@@ -17,6 +21,10 @@ function Snake:draw()
     love.graphics.setColor(0, 1, 0)   -- vert (r, g, b entre 0 et 1)
     love.graphics.rectangle("fill", self.x, self.y, self.size, self.size)
     love.graphics.setColor(1, 1, 1)   -- remet la couleur par défaut (blanc)
+end
+
+function Snake:getDx()
+    return self.dx
 end
 
 function Snake:getX()
