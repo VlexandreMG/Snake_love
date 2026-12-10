@@ -14,7 +14,20 @@ function Snake.new(x,y,size,length,alive)
     self.dx = 1
     self.dy = 0
 
+    -- Timer 
+    self.timer = 0
+    self.delay = 0.15
+
     return self 
+end
+
+function Snake:update() 
+    self.timer = self.timer + dt
+
+    if self.timer >= self.delay then 
+        self.timer = self.timer - self.delay
+        self.x = self.x + self.dx * self.size 
+    end
 end
 
 -- Fonction pour choisir la direction via dx et dy 
