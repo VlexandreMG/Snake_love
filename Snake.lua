@@ -21,7 +21,7 @@ function Snake.new(x,y,size,length,alive)
     return self 
 end
 
-function Snake:update() 
+function Snake:update(dt) 
     self.timer = self.timer + dt
 
     if self.timer >= self.delay then 
@@ -31,7 +31,7 @@ function Snake:update()
 end
 
 -- Fonction pour choisir la direction via dx et dy 
-function Snake:setDirection(dx,dy)
+function Snake:setDirection(dx,dy,dt)
     
     -- Condition pour que le serpent ne fasse pas demi_tour 
     if dx == -self.dx and dy == -self.dy then 
@@ -40,6 +40,8 @@ function Snake:setDirection(dx,dy)
 
     self.dx = dx
     self.dy = dy
+
+    Snake:update(dt)
 end
 
 -- Fonction qui dessine le serpent 
