@@ -18,13 +18,13 @@ end
 -- quand on appuie sur une touche : il change de direction
 function love.keypressed(key)
     if key == "right" then
-        snake:setDirection(1, 0,dt)
+        snake:setDirection(1, 0)
     elseif key == "left" then
-        snake:setDirection(-1, 0,dt)
+        snake:setDirection(-1, 0)
     elseif key == "down" then
-        snake:setDirection(0, 1,dt)
+        snake:setDirection(0, 1)
     elseif key == "up" then
-        snake:setDirection(0, -1,dt)
+        snake:setDirection(0, -1)
     end
 end
 

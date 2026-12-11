@@ -31,7 +31,7 @@ function Snake:update(dt)
 end
 
 -- Fonction pour choisir la direction via dx et dy 
-function Snake:setDirection(dx,dy,dt)
+function Snake:setDirection(dx,dy)
     
     -- Condition pour que le serpent ne fasse pas demi_tour 
     if dx == -self.dx and dy == -self.dy then 
@@ -41,7 +41,6 @@ function Snake:setDirection(dx,dy,dt)
     self.dx = dx
     self.dy = dy
 
-    Snake:update(dt)
 end
 
 -- Fonction qui dessine le serpent 
