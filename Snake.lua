@@ -40,7 +40,7 @@ function Snake:setDirection(dx,dy)
 
     self.dx = dx
     self.dy = dy
-
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
 end
 
 -- Fonction qui dessine le serpent 
