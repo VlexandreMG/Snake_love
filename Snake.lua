@@ -27,6 +27,7 @@ function Snake:update(dt)
     if self.timer >= self.delay then 
         self.timer = self.timer - self.delay
         self.x = self.x + self.dx * self.size 
+        self.y = self.y + self.dy * self.size
     end
 end
 
