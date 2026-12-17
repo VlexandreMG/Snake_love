@@ -18,7 +18,28 @@ function Snake.new(x,y,size,length,alive)
     self.timer = 0
     self.delay = 0.15
 
+    -- Width and height 
+    self.w = w
+
     return self 
+end
+
+-- Regarde si elle se conne à la collision
+function Snake:checkBound() 
+    -- Vers le haut 
+        if ((y) <= 0.0) then
+            y = 0;
+        end
+    -- Le 0.0 se transforme en taille haut de l'écran  
+
+    -- Vers le bas 
+
+    -- Vers la droite 
+        if ((x+w) >= 399.0) then
+            x = 399.0 - w;
+        end
+
+    -- Vers la gauche 
 end
 
 function Snake:update(dt) 
