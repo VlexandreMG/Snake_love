@@ -25,21 +25,32 @@ function Snake.new(x,y,size,length,alive)
 end
 
 -- Regarde si elle se conne à la collision
-function Snake:checkBound() 
-    -- Vers le haut 
-        if ((y) <= 0.0) then
-            y = 0;
+function Snake:checkBound()
+    local screenW, screenH = love.graphics.getDimensions()
+
+    -- Vers le haut
+        if (self.y <= 0) then
+            self.y = 0
         end
-    -- Le 0.0 se transforme en taille haut de l'écran  
+    -- Le 0.0 se transforme en taille haut de l'écran
 
-    -- Vers le bas 
-
-    -- Vers la droite 
-        if ((x+w) >= 399.0) then
-            x = 399.0 - w;
+    -- Vers le bas
+    -- Là je n'ai plus d'idéé
+        if ((self.y + self.size) >= screenH) then
+            self.y = screenH - self.size
         end
 
-    -- Vers la gauche 
+    -- Vers la droite
+        if ((self.x + self.size) >= screenW) then
+            self.x = screenW - self.size
+        end
+    -- Le 399.0 se transforme à la limite droite de l'écran
+
+    -- Vers la gauche
+        if (self.x <= 0) then
+            self.x = 0
+        end
+    -- Le 0.0 se transforme à la limite gauche de l'écran
 end
 
 function Snake:update(dt) 
