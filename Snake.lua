@@ -17,9 +17,7 @@ function Snake.new(x,y,size,length,alive)
     -- Timer 
     self.timer = 0
     self.delay = 0.15
-
-    -- Width and height 
-    self.w = w
+ 
 
     return self 
 end
@@ -55,11 +53,12 @@ end
 
 function Snake:update(dt) 
     self.timer = self.timer + dt
-
-    if self.timer >= self.delay then 
+    
+    if self.timer >= self.delay then
         self.timer = self.timer - self.delay
-        self.x = self.x + self.dx * self.size 
+        self.x = self.x + self.dx * self.size
         self.y = self.y + self.dy * self.size
+        self:checkBound()
     end
 end
 
