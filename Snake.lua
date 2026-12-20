@@ -26,29 +26,37 @@ end
 function Snake:checkBound()
     local screenW, screenH = love.graphics.getDimensions()
 
-    -- Vers le haut
-        if (self.y <= 0) then
-            self.y = 0
-        end
-    -- Le 0.0 se transforme en taille haut de l'écran
+    -- -- Vers le haut
+    --     if (self.y <= 0) then
+    --         self.y = 0
+    --     end
+    -- -- Le 0.0 se transforme en taille haut de l'écran
 
-    -- Vers le bas
-    -- Là je n'ai plus d'idéé
-        if ((self.y + self.size) >= screenH) then
-            self.y = screenH - self.size
-        end
+    -- -- Vers le bas
+    -- -- Là je n'ai plus d'idéé
+    --     if ((self.y + self.size) >= screenH) then
+    --         self.y = screenH - self.size
+    --     end
 
-    -- Vers la droite
-        if ((self.x + self.size) >= screenW) then
-            self.x = screenW - self.size
-        end
-    -- Le 399.0 se transforme à la limite droite de l'écran
+    -- -- Vers la droite
+    --     if ((self.x + self.size) >= screenW) then
+    --         self.x = screenW - self.size
+    --     end
+    -- -- Le 399.0 se transforme à la limite droite de l'écran
 
-    -- Vers la gauche
-        if (self.x <= 0) then
-            self.x = 0
-        end
-    -- Le 0.0 se transforme à la limite gauche de l'écran
+    -- -- Vers la gauche
+    --     if (self.x <= 0) then
+    --         self.x = 0
+    --     end
+    -- -- Le 0.0 se transforme à la limite gauche de l'écran
+
+    if ((self.y < 0) or  
+        ((self.y + self.size) > screenH) or 
+        ((self.x + self.size) > screenW) or 
+        (self.x < 0)) then 
+        return true
+    end 
+    return false
 end
 
 function Snake:update(dt) 
