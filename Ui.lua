@@ -1,18 +1,18 @@
 -- ===== public class MaClasse { =====
-local ui = {}
-ui.__index = ui
+local Ui = {}
+Ui.__index = Ui
 
 
--- ===== public ui(int a, String b) { ... } (constructeur) =====
-function ui.new()
-    local self = setmetatable({}, ui)   -- équivalent de "new"
+-- ===== public Ui(int a, String b) { ... } (constructeur) =====
+function Ui.new()
+    local self = setmetatable({}, Ui)   -- éqUivalent de "new"
 
     return self
 end
 
-local function Ui:drawGame() 
-    love:draw()
+function Ui:drawGame(snake) 
+    snake:draw()
 end
 
 -- ===== } fin de la classe : on l'exporte =====
-return ui
+return Ui

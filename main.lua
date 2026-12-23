@@ -1,13 +1,16 @@
 local Snake = require("Snake")   -- charge Snake.lua
+local Ui = require("Ui")
 
 local snake
+local ui
 
 function love.load()
     snake = Snake.new(200, 150, 20)   -- l'équivalent de : new Snake(200, 150, 20)
+    ui = Ui.new()
 end
 
 function love.draw()
-    snake:draw()
+    ui:drawGame(snake)
 end
 
 -- à chaque image : le serpent avance
