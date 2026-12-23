@@ -11,6 +11,10 @@ end
 
 function love.draw()
     ui:drawGame(snake)
+
+    if snake:isDead() then
+        ui:drawGameOver()
+    end
 end
 
 -- à chaque image : le serpent avance
