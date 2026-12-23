@@ -40,9 +40,16 @@ function Snake:checkBound()
     return false
 end
 
+function Snake:isDead()
+    if self:getAlive() == false then 
+        return true
+    end 
+    return false
+end
+
 function Snake:update(dt) 
     -- La transformer en fonction plus tard 
-    if self:getAlive() == false then 
+    if self:isDead() then 
         return
     end 
 
