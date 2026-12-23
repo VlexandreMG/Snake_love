@@ -14,5 +14,10 @@ function Ui:drawGame(snake)
     snake:draw()
 end
 
+function Ui:drawGameOver()
+    local graph = love.graphics.getDimensions()
+    
+end
+
 -- ===== } fin de la classe : on l'exporte =====
 return Ui
