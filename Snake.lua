@@ -40,15 +40,16 @@ function Snake:checkBound()
     return false
 end
 
-function Snake:isDead() 
+function Snake:isDead()
     if self:getAlive() == false then 
         return true
-    end
-end 
+    end 
+    return false
+end
 
 function Snake:update(dt) 
-    -- La transformer en fonction plus tard 
-    if self:isDead() then 
+    
+    if self:isDead() then
         return
     end 
 
@@ -72,7 +73,6 @@ function Snake:setDirection(dx,dy)
 
     self.dx = dx
     self.dy = dy
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
 end
 
 -- Fonction qui dessine le serpent 
