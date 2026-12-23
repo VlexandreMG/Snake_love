@@ -15,8 +15,8 @@ function Ui:drawGame(snake)
 end
 
 function Ui:drawGameOver()
-    local graph = love.graphics.getDimensions()
-    
+    local screenW , screenH = love.graphics.getDimensions()
+    love.graphics.printf("Game Over", 0, h / 2, w, "center")
 end
 
 -- ===== } fin de la classe : on l'exporte =====
